@@ -32,9 +32,11 @@ public class ShardTracker {
                 lastValidShard = currentShard;
                 currentShard = null;
             }
-            listening = true;
-            ticksUntilTimeout = TICKS_UNTIL_TIMEOUT;
-            worldChangeDelayTicks = WORLD_CHANGE_DELAY_TICKS;
+            if (w != null) {
+                listening = true;
+                ticksUntilTimeout = TICKS_UNTIL_TIMEOUT;
+                worldChangeDelayTicks = WORLD_CHANGE_DELAY_TICKS;
+            }
         });
     }
 
