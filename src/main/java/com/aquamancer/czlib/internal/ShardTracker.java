@@ -20,14 +20,15 @@ public class ShardTracker {
     private static @Nullable String lastValidShard;
 
     // the server resends all recent chat messages on each shard change
-    // add a delay after world change before notifying listeners so they do not see these messages
-    private static final int WORLD_CHANGE_DELAY_TICKS = 2;
-    private static int worldChangeDelayTicks = 0;
+    // add a delay after shard change before notifying listeners so they do not see these messages
+    private static final int EVENT_DELAY_TICKS = 4;
+    private static int eventDelayTicks = 0;
     private static boolean shardChangeQueued = false;
 
     public static void init() {
         ClientTickEvents.START_CLIENT_TICK.register((client) -> onTick());
         ZenithApiStateEvents.WORLD_CHANGED.register((w) -> {
+            shardChangeQueued = false;
             if (currentShard != null) {
                 lastValidShard = currentShard;
                 currentShard = null;
@@ -35,16 +36,15 @@ public class ShardTracker {
             if (w != null) {
                 listening = true;
                 ticksUntilTimeout = TICKS_UNTIL_TIMEOUT;
-                worldChangeDelayTicks = WORLD_CHANGE_DELAY_TICKS;
             }
         });
     }
 
     public static void onTick() {
-        if (worldChangeDelayTicks > 0) {
-            worldChangeDelayTicks--;
+        if (eventDelayTicks > 0) {
+            eventDelayTicks--;
         }
-        if (worldChangeDelayTicks <= 0 && shardChangeQueued) {
+        if (eventDelayTicks <= 0 && shardChangeQueued) {
             shardChangeQueued = false;
             invokeEvents();
         }
@@ -69,12 +69,8 @@ public class ShardTracker {
     }
 
     private static void shardChanged() {
-        if (worldChangeDelayTicks > 0) {
-            shardChangeQueued = true;
-        } else {
-            shardChangeQueued = false;
-            invokeEvents();
-        }
+        eventDelayTicks = EVENT_DELAY_TICKS;
+        shardChangeQueued = true;
     }
 
     private static void invokeEvents() {
