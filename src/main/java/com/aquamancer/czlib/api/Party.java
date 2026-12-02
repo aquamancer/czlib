@@ -6,6 +6,7 @@ import com.aquamancer.czlib.api.abils.gifts.Gifts;
 import com.aquamancer.czlib.api.event.ZenithApiStateEvents;
 import com.aquamancer.czlib.api.event.ZenithApiUpdateEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.minecraft.client.network.AbstractClientPlayerEntity;
 import org.jetbrains.annotations.ApiStatus;
 
 import java.util.*;
@@ -42,10 +43,7 @@ public class Party {
                     .anyMatch(p -> p.getEntity().isEmpty() || p.getEntity().get().isRemoved());
             if (shouldUpdateEntities) {
                 client.world.getPlayers().forEach(entity -> {
-                    this.players.computeIfPresent(entity.getName().getString(), (k, v) -> {
-                        v.setEntity(entity);
-                        return v;
-                    });
+                    this.setEntity(entity.getName().getString(), entity);
                 });
             }
         });
@@ -57,6 +55,13 @@ public class Party {
 
     Optional<PartyMember> getPlayer(String name) {
         return Optional.ofNullable(players.get(name));
+    }
+
+    public void setEntity(String name, AbstractClientPlayerEntity entity) {
+        players.computeIfPresent(name, (n, p) -> {
+            p.setEntity(entity);
+            return p;
+        });
     }
 
     public void setMembers(Set<String> names) {
