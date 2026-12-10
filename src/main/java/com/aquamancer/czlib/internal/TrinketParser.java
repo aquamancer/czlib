@@ -22,7 +22,7 @@ public class TrinketParser {
     private static final int TRINKET_SIZE = 6*9;
     private static final int EXPECTED_INV_SIZE = TRINKET_SIZE + 4*9;
 
-    private static final List<Integer> SPEC_SLOTS = List.of(2, 3, 5, 6);
+    private static final List<Integer> SPEC_SLOTS = List.of(0, 1, 2, 3, 5, 6, 7, 8);
     private static final int HEAD_SLOT = 4;
 
     private static final int ASPECT_SLOT = 9;
@@ -181,7 +181,9 @@ public class TrinketParser {
     private static EnumSet<Spec> parseSpecs(List<ItemStack> inv) {
         EnumSet<Spec> specs = EnumSet.noneOf(Spec.class);
         for (Integer slot : SPEC_SLOTS) {
-            Optional<Spec> spec = Spec.from(inv.get(slot));
+            ItemStack item = inv.get(slot);
+            if (item.getItem() == EMPTY_SLOT) continue;
+            Optional<Spec> spec = Spec.from(item);
             if (spec.isPresent()) {
                 specs.add(spec.get());
             }
