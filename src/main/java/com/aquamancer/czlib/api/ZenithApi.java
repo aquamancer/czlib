@@ -41,7 +41,7 @@ public class ZenithApi {
             this.diversityAchieved = false;
         });
 
-        ZenithApiStateEvents.ROOM_SPAWNED.register((room, isWildcard) -> {
+        ZenithApiStateEvents.ROOM_SPAWNED.register((room, isWildcard, pr, pw, pn) -> {
             if (room != Room.BOSS_CLEANSE) {
                 this.room++;
             }

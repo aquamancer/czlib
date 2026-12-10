@@ -16,7 +16,7 @@ public class Party {
     private final Map<String, PartyMember> players = new HashMap<>();
 
     Party() {
-        ZenithApiStateEvents.ROOM_SPAWNED.register((room, isWildcard) -> {
+        ZenithApiStateEvents.ROOM_SPAWNED.register((room, isWildcard, pr, pw, pn) -> {
             players.values().forEach(player -> player.onRoomSpawned(room, isWildcard));
         });
         ZenithApiStateEvents.ROOM_REWARD.register((room, isWildcard) -> {

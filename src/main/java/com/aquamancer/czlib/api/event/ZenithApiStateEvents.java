@@ -19,22 +19,22 @@ public class ZenithApiStateEvents {
                 };
             }
     );
-    public static final Event<RoomEvent> ROOM_SPAWNED = EventFactory.createArrayBacked(
-            RoomEvent.class,
+    public static final Event<RoomSpawned> ROOM_SPAWNED = EventFactory.createArrayBacked(
+            RoomSpawned.class,
             (listeners) -> {
-                return (room, wildcard) -> {
-                    for (RoomEvent listener : listeners) {
-                        listener.onRoomEvent(room, wildcard);
+                return (room, wildcard, previousRoom, previousWildcard, previousNum) -> {
+                    for (RoomSpawned listener : listeners) {
+                        listener.onRoomSpawned(room, wildcard, previousRoom, previousWildcard, previousNum);
                     }
                 };
             }
     );
-    public static final Event<RoomEvent> ROOM_REWARD = EventFactory.createArrayBacked(
-            RoomEvent.class,
+    public static final Event<RoomReward> ROOM_REWARD = EventFactory.createArrayBacked(
+            RoomReward.class,
             (listeners) -> {
                 return (room, wildcard) -> {
-                    for (RoomEvent listener : listeners) {
-                        listener.onRoomEvent(room, wildcard);
+                    for (RoomReward listener : listeners) {
+                        listener.onRoomReward(room, wildcard);
                     }
                 };
             }
@@ -135,8 +135,12 @@ public class ZenithApiStateEvents {
         void onTreeSelect(Spec spec);
     }
     @FunctionalInterface
-    public interface RoomEvent {
-        void onRoomEvent(Room room, boolean isWildcard);
+    public interface RoomSpawned {
+        void onRoomSpawned(Room room, boolean isWildcard, Room previousRoom, boolean previousWildcard, int previousRoomNumber);
+    }
+    @FunctionalInterface
+    public interface RoomReward {
+        void onRoomReward(Room room, boolean isWildcard);
     }
     @FunctionalInterface
     public interface FloorEvent {

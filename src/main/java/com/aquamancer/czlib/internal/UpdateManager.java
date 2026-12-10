@@ -92,7 +92,7 @@ public class UpdateManager {
             if (!getInstance().enabled) return;
             getInstance().updateSelf();
         });
-        ZenithApiStateEvents.ROOM_SPAWNED.register((r, w) -> {
+        ZenithApiStateEvents.ROOM_SPAWNED.register((r, w, previousRoom, pw, pn) -> {
             if (!getInstance().enabled) return;
             getInstance().openVzc(getInstance().headNames.keySet());
         });
