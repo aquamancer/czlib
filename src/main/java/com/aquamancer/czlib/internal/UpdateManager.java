@@ -8,7 +8,6 @@ import com.mojang.datafixers.util.Pair;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.block.Block;
 import net.minecraft.block.ButtonBlock;
-import net.minecraft.block.LeverBlock;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.screen.ingame.HandledScreen;
@@ -94,6 +93,14 @@ public class UpdateManager {
         });
         ZenithApiStateEvents.ROOM_SPAWNED.register((r, w, previousRoom, pw, pn) -> {
             if (!getInstance().enabled) return;
+            if (previousRoom == Room.UTILITY) return;  // prevent spam
+
+            // for 6-player mode open with spacing to avoid getting kicked
+            if (getInstance().headNames.size() > 4 && r != Room.ABILITY_SELECT && r != Room.UTILITY && r != Room.BOSS_CLEANSE) {
+                getInstance().openVzcWithSpacing(getInstance().headNames.keySet());
+                return;
+            }
+
             getInstance().openVzc(getInstance().headNames.keySet());
         });
     }
@@ -212,7 +219,7 @@ public class UpdateManager {
                 String head = iterator.next();
                 iterator.remove();
                 openVzc(Collections.singleton(head));
-                ticksUntilVzcPoll = VZC_POLL_DELAY_TICKS;
+                ticksUntilVzcPoll = VZC_POLL_DELAY_TICKS + (int) (Math.random() * 4);
             }
         } else {
             ticksUntilVzcPoll--;
@@ -337,6 +344,7 @@ public class UpdateManager {
         ScreenCanceler.cancelFutureScreens(names.size(), ScreenCanceler.Type.VZC);
         for (String name : names) {
             client.player.networkHandler.sendChatCommand("vzc " + name);
+            this.vzcQueue.remove(name);  // in case it was also queued
         }
         this.lastScreenSyncId += names.size();
         // have to send closescreens2cpacket after > 1 tick delay since
