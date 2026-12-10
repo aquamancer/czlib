@@ -33,7 +33,7 @@ public class TrinketParser {
 
     private static final int PASSIVES_START = 27;
     private static final int PASSIVES_END = 44;
-    private static final List<Integer> PLAYER_HEAD_SLOTS = List.of(47, 48, 50, 51);
+    private static final List<Integer> PLAYER_HEAD_SLOTS = List.of(46, 47, 48, 50, 51, 52);
 
     private static final Item PLAYER_HEAD = Registries.ITEM.get(new Identifier("minecraft", "player_head"));
     private static final Item CURRENTLY_SELECTED_ITEM = Registries.ITEM.get(new Identifier("minecraft", "green_stained_glass_pane"));
