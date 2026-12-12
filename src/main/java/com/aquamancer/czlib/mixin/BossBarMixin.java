@@ -23,20 +23,24 @@ class BossBarMixin {
     @Unique
     private static final Pattern GRAVE = Pattern.compile("(\\w+)'s Grave");
 
-    // boss strings have §formatting chars before the name so a leading .* must be used
+    // boss bars have §formatting chars before the name
     @Unique
-    private static final Pattern CALLI = Pattern.compile(".*Callicarpa,.*");
+    private static final Pattern CALLI = Pattern.compile("Callicarpa,");
 
     @Unique
-    private static final Pattern BROOD = Pattern.compile(".*The Broodmother.*");
+    private static final Pattern SOLAS = Pattern.compile("Solasannt,");
 
     @Unique
-    private static final Pattern VESP = Pattern.compile(".*The Vesperidys.*");
+    private static final Pattern BROOD = Pattern.compile("The Broodmother");
+
+    @Unique
+    private static final Pattern VESP = Pattern.compile("The Vesperidys");
 
     @Unique
     private static final Map<Pattern, Consumer<Matcher>> operations = Map.of(
             GRAVE, (matcher) -> ZenithApiStateEvents.GRAVE_SPAWNED.invoker().onGraveSpawn(matcher.group(1)),
             CALLI, (matcher) -> ZenithApiStateEvents.BOSS_SPAWNED.invoker().onBossEvent(Boss.CALLICARPA),
+            SOLAS, (matcher) -> ZenithApiStateEvents.BOSS_SPAWNED.invoker().onBossEvent(Boss.SOLAS),
             BROOD, (matcher) -> ZenithApiStateEvents.BOSS_SPAWNED.invoker().onBossEvent(Boss.BROODMOTHER),
             VESP, (matcher) -> ZenithApiStateEvents.BOSS_SPAWNED.invoker().onBossEvent(Boss.VESPERIDYS)
     );
