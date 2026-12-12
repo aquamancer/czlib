@@ -18,6 +18,9 @@ public enum ZenithScreen {
     UPGRADE("Select an Upgrade"),
     CLEANSE("Remove an Ability"),
     MUTATE("Mutate an Ability Trigger"),
+    CURSED_UPGRADES("Cursed Upgrades"),
+    CLAIM_LEGACY_ABILITY("Claim the Lost Ability?"),
+    CHARM_SHOPPE("The Charm Shoppe"),
     GENEROSITY("Accept or Reject the Gift"),
 
     WEBBING("Webbing (Select Player)"),
