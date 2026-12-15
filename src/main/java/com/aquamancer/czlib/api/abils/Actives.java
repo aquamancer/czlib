@@ -44,6 +44,10 @@ public enum Actives implements Ability<Actives>, HasAbilitySpec {
     FIREWORK_BLAST("Firework Blast", ActiveSlot.RIGHT_SHIFT, AbilitySpec.STEEL),
     AEROBLAST("Aeroblast", ActiveSlot.RIGHT_SHIFT, AbilitySpec.WIND),
     CHROMA_BLADE("Chroma Blade", ActiveSlot.RIGHT_SHIFT, AbilitySpec.PRISMATIC),
+    HOWLING_WINDS("Howling Winds", ActiveSlot.RIGHT_SHIFT, AbilitySpec.EVENT),
+    METALMANCY("Metalmancy", ActiveSlot.RIGHT_SHIFT, AbilitySpec.EVENT),
+    RING_OF_FLAMES("Ring of Flames", ActiveSlot.RIGHT_SHIFT, AbilitySpec.EVENT),
+    TOTEM_OF_SALVATION("Totem of Salvation", ActiveSlot.RIGHT_SHIFT, AbilitySpec.EVENT),
 
     LIGHTNING_BOTTLE("Lightning Bottle", ActiveSlot.WILDCARD, AbilitySpec.DAWN),
     ENTRENCH("Entrench", ActiveSlot.WILDCARD, AbilitySpec.EARTH),
@@ -113,10 +117,7 @@ public enum Actives implements Ability<Actives>, HasAbilitySpec {
 
     @Override
     public MutableText getText() {
-        if (this.spec == AbilitySpec.PRISMATIC) {
-            return TextUtils.applyGradient(getDisplayName(), AbilitySpec.PRISMATIC_GRADIENT);
-        }
-        return Text.literal(getDisplayName()).withColor(this.getColor());
+        return this.spec.applyColor(Text.literal(this.displayName));
     }
 
     private static final Map<String, Actives> fromString =

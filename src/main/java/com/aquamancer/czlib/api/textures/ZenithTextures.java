@@ -75,6 +75,10 @@ public class ZenithTextures {
         register(Actives.FIREWORK_BLAST, Items.FIREWORK_ROCKET, "Firework Blast");
         register(Actives.AEROBLAST, Items.PHANTOM_MEMBRANE, "Aeroblast");
         register(Actives.CHROMA_BLADE, Items.DIAMOND_SWORD, "Chroma Blade");
+        register(Actives.HOWLING_WINDS, Items.HOPPER, "Howling Winds");
+        register(Actives.METALMANCY, Items.IRON_BLOCK, "Metalmancy");
+        register(Actives.RING_OF_FLAMES, Items.BLAZE_POWDER, "Ring of Flames");
+        register(Actives.TOTEM_OF_SALVATION, Items.TOTEM_OF_UNDYING, "Totem of Salvation");
 
         register(Actives.LIGHTNING_BOTTLE, Items.BREWING_STAND, "Lightning Bottle");
         register(Actives.ENTRENCH, Items.SOUL_SAND, "Entrench");
