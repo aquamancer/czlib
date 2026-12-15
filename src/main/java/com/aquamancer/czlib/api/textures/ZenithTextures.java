@@ -126,10 +126,12 @@ public class ZenithTextures {
         register(Curse.ENVY, Items.APPLE, "Curse of Envy");
         register(Curse.GLUTTONY, Items.FERMENTED_SPIDER_EYE, "Curse of Gluttony");
         register(Curse.GREED, Items.BEETROOT, "Curse of Greed");
+        register(Curse.HAUNTING, Items.CARVED_PUMPKIN, "Curse of Haunting");
         register(Curse.IMPATIENCE, Items.CLOCK, "Curse of Impatience");
         register(Curse.LUST, Items.RED_CANDLE, "Curse of Lust");
         register(Curse.OBSCURITY, Items.ROTTEN_FLESH, "Curse of Obscurity");
         register(Curse.PESSIMISM, Items.RED_GLAZED_TERRACOTTA, "Curse of Pessimism");
+        register(Curse.PREY, Items.GOLDEN_AXE, "Curse of Prey");
         register(Curse.PRIDE, Items.PURPLE_GLAZED_TERRACOTTA, "Curse of Pride");
         register(Curse.REDUNDANCY, Items.BRICK, "Curse of Redundancy");
         register(Curse.RUIN, Items.CRACKED_NETHER_BRICKS, "Curse of Ruin");
