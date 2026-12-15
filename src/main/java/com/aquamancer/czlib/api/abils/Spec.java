@@ -37,8 +37,12 @@ public enum Spec {
         return this.color;
     }
 
+    public MutableText applyColor(MutableText text) {
+        return toAbilitySpec().applyColor(text);
+    }
+
     public MutableText getText() {
-        return Text.literal(this.getDisplayName()).withColor(this.getColor());
+        return applyColor(Text.literal(this.getDisplayName()));
     }
 
     private static final Map<String, Spec> fromString = Arrays.stream(values())

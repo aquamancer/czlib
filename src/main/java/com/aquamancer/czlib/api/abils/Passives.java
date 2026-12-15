@@ -77,10 +77,7 @@ public enum Passives implements Ability<Passives>, HasAbilitySpec {
 
     @Override
     public MutableText getText() {
-        if (this.spec == AbilitySpec.PRISMATIC) {
-            return TextUtils.applyGradient(getDisplayName(), AbilitySpec.PRISMATIC_GRADIENT);
-        }
-        return Text.literal(getDisplayName()).withColor(this.getColor());
+        return this.spec.applyColor(Text.literal(this.getDisplayName()));
     }
 
     private static final Map<String, Passives> fromString = Arrays.stream(values())

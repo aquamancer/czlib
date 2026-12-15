@@ -40,8 +40,12 @@ public enum Rarity {
         return color;
     }
 
+    public MutableText applyColor(MutableText text, boolean obfuscate) {
+        return text.withColor(this.color).styled(s -> s.withObfuscated(obfuscate));
+    }
+
     public MutableText getText() {
-        return Text.literal(getDisplayName()).withColor(getColor()).styled(s -> s.withObfuscated(this == TWISTED));
+        return applyColor(Text.literal(getDisplayName()), this == TWISTED);
     }
 
     private static final Map<Integer, Rarity> fromInt =

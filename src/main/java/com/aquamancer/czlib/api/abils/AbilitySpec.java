@@ -2,6 +2,7 @@ package com.aquamancer.czlib.api.abils;
 
 import com.aquamancer.czlib.api.util.TextUtils;
 import net.minecraft.text.MutableText;
+import net.minecraft.text.Text;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
@@ -16,7 +17,8 @@ public enum AbilitySpec {
     SHADOW("Shadowdancer", Spec.SHADOW),
     STEEL("Steelsage", Spec.STEEL),
     WIND("Windwalker", Spec.WIND),
-    PRISMATIC("Prismatic", null);
+    PRISMATIC("Prismatic", null),
+    EVENT("Event", null);
 
     public static final int[] PRISMATIC_GRADIENT = {0xe2ff9c, 0x25f6f5, 0xff9cf0};
 
@@ -38,17 +40,21 @@ public enum AbilitySpec {
 
     public int getColor() {
         if (this.spec == null) {
-            return 0xff9cf0;  // prismatic
+            return 0xff9cf0;  // prismatic or event
         } else {
             return this.spec.getColor();
         }
     }
 
-    public MutableText getText() {
-        if (this.spec == null) {
-            return TextUtils.applyGradient(PRISMATIC.displayName, PRISMATIC_GRADIENT);
+    public MutableText applyColor(MutableText text) {
+        if (this == PRISMATIC || this == EVENT) {
+            return TextUtils.applyGradient(text, PRISMATIC_GRADIENT);
         }
-        return this.spec.getText();
+        return text.withColor(this.getColor());
+    }
+
+    public MutableText getText() {
+        return applyColor(Text.literal(getDisplayName()));
     }
 
     private static final Map<String, AbilitySpec> fromString = Arrays.stream(values())
