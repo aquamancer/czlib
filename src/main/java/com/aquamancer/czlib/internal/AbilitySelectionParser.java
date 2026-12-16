@@ -110,6 +110,19 @@ public class AbilitySelectionParser {
                 Optional<Spec> tree = Spec.from(item);
                 tree.ifPresent(spec -> party.addGift(self, new CallicarpasHat(spec.toAbilitySpec())));
             }
+            case CLAIM_LEGACY_ABILITY -> {
+                Active active = Active.from(item).orElse(null);
+                if (active == null) return;
+                PartyMember s = ZenithApi.getInstance().getSelf().orElse(null);
+                if (s != null) {
+                    // replaces existing ability if slot is occupied
+                    s.getActives().keySet().stream()
+                            .filter(a -> a.getSlot() == active.getSlot())
+                            .forEach(a -> party.loseAbility(self, a));
+                }
+
+                party.addAbility(self, active);
+            }
         }
     }
 }
