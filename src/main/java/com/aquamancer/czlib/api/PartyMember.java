@@ -483,8 +483,8 @@ public class PartyMember {
     }
 
     public long getGreedAmount() {
-        return this.actives.values().stream().filter(a -> a.getRarity().getLevel() >= Rarity.LEGENDARY.getLevel()).count()
-                + this.passives.values().stream().filter(p -> p.getRarity().getLevel() >= Rarity.LEGENDARY.getLevel()).count();
+        return 5 * (this.actives.values().stream().filter(a -> a.getRarity().getLevel() >= Rarity.LEGENDARY.getLevel()).count()
+                + this.passives.values().stream().filter(p -> p.getRarity().getLevel() >= Rarity.LEGENDARY.getLevel()).count());
     }
 
     public long getPrideAmount() {
@@ -496,7 +496,7 @@ public class PartyMember {
                 count += abilityCount;
             }
         }
-        return count;
+        return count * 7;
     }
 
     @Override
