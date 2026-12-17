@@ -138,7 +138,8 @@ public class UpdateManager {
 
         MinecraftClient client = MinecraftClient.getInstance();
         if (client == null || client.player == null) return;
-        this.ticksUntilUpdate = CHAT_UPDATE_DELAY_TICKS + (int) (Math.random() * 10);
+        int randomDelay = (headNames.size() > 4) ? 40 : 20;
+        this.ticksUntilUpdate = CHAT_UPDATE_DELAY_TICKS + (int) (Math.random() * randomDelay);
     }
 
     /** Called on durability changes so use care */
