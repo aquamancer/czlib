@@ -27,7 +27,7 @@ public class ChatParser {
     private static final Pattern WHEEL_UPGRADE_2 = Pattern.compile("^\\[Zenith Party] (\\w+) (?:has )?upgraded all (?:your|their) abilities by two levels!$");
     private static final Pattern WHEEL_REROLLS = Pattern.compile("^\\[Zenith Party] (\\w+) gained (\\d+) rerolls!$");
     private static final Pattern WHEEL_SPEC = Pattern.compile("^\\[Zenith Party] (\\w+) unlocked the (\\w+) tree!$");
-    private static final Pattern SENT_TO_LOOTROOM = Pattern.compile("^\\[Zenith Party] Sending you to loot room.*");
+    private static final Pattern SENT_TO_LOOTROOM = Pattern.compile("^\\[Zenith Party] (Congratulations|You have died)! Your final treasure score is (\\d+)!$");
     private static final Pattern DIVERSITY_ACHIEVED = Pattern.compile("^\\[Zenith Party] Due to achieving your Diversity goal.*");
     private static final Pattern REBIRTH = Pattern.compile("^\\[Zenith Party] (\\w+) (?:have|has) been reborn!$");
     private static final Pattern ARMORY_CHARM_SWAP = Pattern.compile("^Swapped.*charms.*\\.$");
@@ -199,7 +199,15 @@ public class ChatParser {
     private static boolean parseLootroom(String line) {
         Matcher matcher = SENT_TO_LOOTROOM.matcher(line);
         if (!matcher.matches()) return false;
-        ZenithApiStateEvents.SENT_TO_LOOTROOM.invoker().onSentToLootroom();
+        int treasureScore;
+        try {
+            treasureScore = Integer.parseInt(matcher.group(2));
+        } catch (NumberFormatException ex) {
+            treasureScore = 0;
+        }
+
+        boolean beatZenith = matcher.group(1).equals("Congratulations");
+        ZenithApiStateEvents.SENT_TO_LOOTROOM.invoker().onSentToLootroom(treasureScore, beatZenith);
         return true;
     }
 

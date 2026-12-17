@@ -82,9 +82,9 @@ public class ZenithApiStateEvents {
     public static final Event<SentToLootroom> SENT_TO_LOOTROOM = EventFactory.createArrayBacked(
             SentToLootroom.class,
             (listeners) -> {
-                return () -> {
+                return (treasure, beatZenith) -> {
                     for (SentToLootroom listener : listeners) {
-                        listener.onSentToLootroom();
+                        listener.onSentToLootroom(treasure, beatZenith);
                     }
                 };
             }
@@ -168,6 +168,6 @@ public class ZenithApiStateEvents {
     }
     @FunctionalInterface
     public interface SentToLootroom {
-        void onSentToLootroom();
+        void onSentToLootroom(int treasureScore, boolean beatZenith);
     }
 }

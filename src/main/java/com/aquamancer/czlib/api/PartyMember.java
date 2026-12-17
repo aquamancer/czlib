@@ -86,9 +86,9 @@ public class PartyMember {
         }
     }
 
-    void onSentToLootroom() {
+    void onSentToLootroom(boolean beatZenith) {
         Gift pendant = this.gifts.get(Gifts.AVARICIOUS_PENDANT);
-        if (pendant != null) {
+        if (pendant != null && !beatZenith) {
             pendant.increment();
             ZenithApiUpdateEvents.GIFT.invoker().onUpdate(this);
         }

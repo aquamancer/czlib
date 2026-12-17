@@ -25,8 +25,8 @@ public class Party {
         ZenithApiStateEvents.FLOOR_CLEARED.register((floor) -> {
             players.values().forEach(PartyMember::onFloorCleared);
         });
-        ZenithApiStateEvents.SENT_TO_LOOTROOM.register(() -> {
-            players.values().forEach(PartyMember::onSentToLootroom);
+        ZenithApiStateEvents.SENT_TO_LOOTROOM.register((t, beatZenith) -> {
+            players.values().forEach(p -> p.onSentToLootroom(beatZenith));
         });
         ZenithApiStateEvents.GRAVE_SPAWNED.register((deadPlayer) -> {
             players.computeIfPresent(deadPlayer, (name, player) -> {

@@ -65,7 +65,7 @@ public class ZenithApi {
         ZenithApiStateEvents.ROOM_REWARD.register((r, w) -> {
             this.roomRewardFound = true;
         });
-        ZenithApiStateEvents.SENT_TO_LOOTROOM.register(() -> {
+        ZenithApiStateEvents.SENT_TO_LOOTROOM.register((t, b) -> {
             this.floorBossAlive = false;
         });
     }

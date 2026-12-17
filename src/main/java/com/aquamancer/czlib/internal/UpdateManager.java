@@ -82,7 +82,7 @@ public class UpdateManager {
             getInstance().vzcQueue.clear();
             getInstance().enabled = false;
         });
-        ZenithApiStateEvents.SENT_TO_LOOTROOM.register(() -> {
+        ZenithApiStateEvents.SENT_TO_LOOTROOM.register((t, b) -> {
             getInstance().ticksSinceParse.clear();
             getInstance().headNames.clear();
             getInstance().enabled = false;
