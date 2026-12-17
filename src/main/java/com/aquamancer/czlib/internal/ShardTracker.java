@@ -20,15 +20,16 @@ public class ShardTracker {
     private static @Nullable String lastValidShard;
 
     // the server resends all recent chat messages on each shard change
-    // add a delay after shard change before notifying listeners so they do not see these messages
+    // add a delay after shard change before updating so they do not see these messages
     private static final int EVENT_DELAY_TICKS = 4;
     private static int eventDelayTicks = 0;
-    private static boolean shardChangeQueued = false;
+    private static @Nullable String queuedShard = null;
 
     public static void init() {
         ClientTickEvents.START_CLIENT_TICK.register((client) -> onTick());
         ZenithApiStateEvents.WORLD_CHANGED.register((w) -> {
-            shardChangeQueued = false;
+            queuedShard = null;
+            eventDelayTicks = 0;
             if (currentShard != null) {
                 lastValidShard = currentShard;
                 currentShard = null;
@@ -44,9 +45,9 @@ public class ShardTracker {
         if (eventDelayTicks > 0) {
             eventDelayTicks--;
         }
-        if (eventDelayTicks <= 0 && shardChangeQueued) {
-            shardChangeQueued = false;
+        if (eventDelayTicks <= 0 && queuedShard != null) {
             invokeEvents();
+            queuedShard = null;
         }
 
         // timeout protocol
@@ -64,16 +65,16 @@ public class ShardTracker {
         String shard = parseShard(header);
         if (shard == null) return;
         listening = false;
-        currentShard = shard;
-        shardChanged();
+        shardChanged(shard);
     }
 
-    private static void shardChanged() {
+    private static void shardChanged(String newShard) {
+        queuedShard = newShard;
         eventDelayTicks = EVENT_DELAY_TICKS;
-        shardChangeQueued = true;
     }
 
     private static void invokeEvents() {
+        currentShard = queuedShard;
         if (isZenithShard(currentShard)) {
             if (currentShard.equals(lastValidShard)) {
                 ZenithApiStateEvents.REJOIN_ZENITH_SHARD.invoker().onRejoinZenithShard(currentShard);
