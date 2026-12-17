@@ -1,5 +1,6 @@
 package com.aquamancer.czlib.mixin;
 
+import com.aquamancer.czlib.api.ZenithApi;
 import com.aquamancer.czlib.api.bosses.Boss;
 import com.aquamancer.czlib.api.event.ZenithApiStateEvents;
 import net.minecraft.network.packet.s2c.play.BossBarS2CPacket;
@@ -54,6 +55,8 @@ class BossBarMixin {
         for (Map.Entry<Pattern, Consumer<Matcher>> op : operations.entrySet()) {
             Matcher matcher = op.getKey().matcher(title);
             if (matcher.find()) {
+                // prevent boss event after player is revived since the boss bar disappears when too far (in grave room)
+                if (op.getKey() != GRAVE && ZenithApi.getInstance().isFloorBossAlive()) return;
                 op.getValue().accept(matcher);
                 break;
             }

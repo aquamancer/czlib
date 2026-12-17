@@ -141,9 +141,12 @@ public class UpdateManager {
         this.ticksUntilUpdate = CHAT_UPDATE_DELAY_TICKS + (int) (Math.random() * 10);
     }
 
+    /** Called on durability changes so use care */
     public void onArmorChange(EntityEquipmentUpdateS2CPacket packet) {
         if (!enabled) return;
-        if (!ZenithApi.getInstance().isPreBoss()) return;
+        Room currentRoom = ZenithApi.getInstance().getCurrentRoomType();
+        if (currentRoom != Room.BOSS_CLEANSE && currentRoom != Room.BOSS) return;
+        if (ZenithApi.getInstance().isFloorBossAlive()) return;
         MinecraftClient client = MinecraftClient.getInstance();
         if (client.world == null) return;
         Entity entity = client.world.getEntityById(packet.getId());

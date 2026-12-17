@@ -19,7 +19,7 @@ public class ZenithApi {
     private int floor = 1;
     private Room currentRoom = Room.TREE_SELECT;
     private boolean isWildcard = false;
-    private boolean preBoss = false;
+    private boolean floorBossAlive = false;
     private boolean roomRewardFound = false;
 
     private boolean cleansed = false;
@@ -35,7 +35,7 @@ public class ZenithApi {
             this.floor = 1;
             this.currentRoom = Room.TREE_SELECT;
             this.isWildcard = false;
-            this.preBoss = false;
+            this.floorBossAlive = false;
             this.cleansed = false;
             this.mutated = false;
             this.diversityAchieved = false;
@@ -47,7 +47,7 @@ public class ZenithApi {
             }
             this.currentRoom = room;
             this.isWildcard = isWildcard;
-            this.preBoss = room == Room.BOSS_CLEANSE || room == Room.BOSS;
+            this.floorBossAlive = false;
             this.roomRewardFound = false;
         });
         ZenithApiStateEvents.SENT_TO_NEXT_FLOOR.register((f) -> {
@@ -55,15 +55,18 @@ public class ZenithApi {
             this.room = 0;
             this.currentRoom = Room.PRE_FLOOR;
             this.isWildcard = false;
-            this.preBoss = false;
+            this.floorBossAlive = false;
             this.cleansed = false;
             this.mutated = false;
         });
         ZenithApiStateEvents.BOSS_SPAWNED.register((b) -> {
-            this.preBoss = false;
+            this.floorBossAlive = true;
         });
         ZenithApiStateEvents.ROOM_REWARD.register((r, w) -> {
             this.roomRewardFound = true;
+        });
+        ZenithApiStateEvents.SENT_TO_LOOTROOM.register(() -> {
+            this.floorBossAlive = false;
         });
     }
 
@@ -112,8 +115,8 @@ public class ZenithApi {
         return this.isWildcard;
     }
 
-    public boolean isPreBoss() {
-        return this.preBoss;
+    public boolean isFloorBossAlive() {
+        return this.floorBossAlive;
     }
 
     public boolean roomRewardFound() {
