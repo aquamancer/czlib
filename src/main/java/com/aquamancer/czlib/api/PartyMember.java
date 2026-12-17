@@ -321,7 +321,7 @@ public class PartyMember {
         return graveTimer;
     }
 
-    /** Returns a copy */
+    /** Returns a new Set */
     public EnumSet<Spec> getSpecs() {
         return specs.clone();
     }
@@ -338,7 +338,7 @@ public class PartyMember {
         return Optional.ofNullable(aspect);
     }
 
-    /** Returns a copy */
+    /** Returns a new Set */
     public EnumSet<Curse> getCurses() {
         return curses.clone();
     }
@@ -353,7 +353,7 @@ public class PartyMember {
         return Collections.unmodifiableMap(passives);
     }
 
-    /** Returns a copy */
+    /** Returns a new Map */
     public Map<Passives, Passive> getPassives(AbilitySpec spec) {
         return this.passives.entrySet().stream()
                 .filter(e -> e.getKey().getSpec() == spec)
@@ -364,7 +364,7 @@ public class PartyMember {
                 ));
     }
 
-    /** Returns a copy */
+    /** Returns a new Set */
     public EnumSet<Passives> getPassiveSet(AbilitySpec spec) {
         // cannot use EnumSet.copyOf since it requires at least 1 element
         EnumSet<Passives> result = EnumSet.noneOf(Passives.class);
@@ -386,7 +386,7 @@ public class PartyMember {
         return Collections.unmodifiableMap(actives);
     }
 
-    /** Returns a copy */
+    /** Returns a new Map */
     public Map<Actives, Active> getActives(AbilitySpec spec) {
         return this.actives.entrySet().stream()
                 .filter(e -> e.getKey().getSpec() == spec)
@@ -397,7 +397,18 @@ public class PartyMember {
                 ));
     }
 
-    /** Returns a copy */
+    /** Returns a new Map */
+    public Map<Actives, Active> getActives(ActiveSlot slot) {
+        return this.actives.entrySet().stream()
+                .filter(e -> e.getKey().getSlot() == slot)
+                .collect(Collectors.toMap(
+                        Map.Entry::getKey, Map.Entry::getValue,
+                        (a, b) -> a,
+                        () -> new EnumMap<>(Actives.class)
+                ));
+    }
+
+    /** Returns a new Set */
     public EnumSet<Actives> getActiveSet(AbilitySpec spec) {
         // cannot use EnumSet.copyOf since it requires at least 1 element
         EnumSet<Actives> result = EnumSet.noneOf(Actives.class);
@@ -490,7 +501,7 @@ public class PartyMember {
     public long getPrideAmount() {
         long count = 0;
         for (AbilitySpec spec : AbilitySpec.values()) {
-            if (spec == AbilitySpec.PRISMATIC) continue;
+            if (!spec.isPrideEligible()) continue;
             long abilityCount = getAbilityCount(spec);
             if (abilityCount > 4) {
                 count += abilityCount;

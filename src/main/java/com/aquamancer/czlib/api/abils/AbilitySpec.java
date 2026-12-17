@@ -22,6 +22,8 @@ public enum AbilitySpec {
 
     public static final int[] PRISMATIC_GRADIENT = {0xe2ff9c, 0x25f6f5, 0xff9cf0};
 
+    public static final EnumSet<AbilitySpec> PRIDE_ELIGIBLE = EnumSet.of(DAWN, EARTH, FLAME, FROST, SHADOW, STEEL, WIND);
+
     private final String displayName;
     private final Spec spec;
 
@@ -55,6 +57,10 @@ public enum AbilitySpec {
 
     public MutableText getText() {
         return applyColor(Text.literal(getDisplayName()));
+    }
+
+    public boolean isPrideEligible() {
+        return PRIDE_ELIGIBLE.contains(this);
     }
 
     private static final Map<String, AbilitySpec> fromString = Arrays.stream(values())
