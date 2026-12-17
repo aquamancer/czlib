@@ -6,6 +6,7 @@ import net.minecraft.text.MutableText;
 import net.minecraft.text.Text;
 
 import java.util.Arrays;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.function.Function;
@@ -91,6 +92,11 @@ public enum Passives implements Ability<Passives>, HasAbilitySpec {
     public static Optional<Passives> from(ItemStack item) {
         if (item == null) return Optional.empty();
         return from(item.getName().getString());
+    }
+
+    public static Optional<Passives> from(List<Text> tooltip) {
+        if (tooltip.isEmpty()) return Optional.empty();
+        return from(tooltip.get(0).getString());
     }
 
     public static Optional<AbilitySpec> getSpec(String string) {

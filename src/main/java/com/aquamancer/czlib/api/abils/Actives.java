@@ -152,6 +152,11 @@ public enum Actives implements Ability<Actives>, HasAbilitySpec {
         return from(item.getName().getString());
     }
 
+    public static Optional<Actives> from(List<Text> tooltip) {
+        if (tooltip.isEmpty()) return Optional.empty();
+        return from(tooltip.get(0).getString());
+    }
+
     public static Map<AbilitySpec, EnumSet<Actives>> getActives(ActiveSlot slot) {
         return new EnumMap<>(slots.get(slot));
     }
